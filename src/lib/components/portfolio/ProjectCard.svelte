@@ -31,7 +31,7 @@
 
 <!-- Card -->
 <div
-	class="bg-card text-card-foreground flex h-full flex-col overflow-hidden rounded-lg border transition-all duration-300 ease-out hover:shadow-lg"
+	class="bg-background text-card-foreground flex h-full flex-col overflow-hidden rounded-lg border transition-all duration-300 ease-out hover:shadow-lg"
 >
 	<a href={href || '#'} class="block cursor-pointer">
 		{#if video}

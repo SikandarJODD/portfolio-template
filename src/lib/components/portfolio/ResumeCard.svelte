@@ -39,7 +39,7 @@
 </script>
 
 <a href={href || '#'} onclick={handleClick}>
-	<div class="bg-card text-card-foreground flex rounded-lg">
+	<div class="bg-background text-card-foreground flex rounded-lg">
 		<div class="flex-none">
 			<Avatar.Root class="bg-muted-background dark:bg-foreground m-auto size-12 border">
 				<Avatar.Image src={logoUrl} alt={company} class="object-contain" />
