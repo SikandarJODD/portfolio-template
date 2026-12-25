@@ -15,7 +15,6 @@
 		"@fontsource-variable/inter": "^5.3.2",
 		"@internationalized/date": "^3.12.4",
 		"@mdsvex/prettier-plugin": "^0.1.0",
-		"@sveltejs/adapter-auto": "^10.0.0",
 		"@sveltejs/enhanced-img": "^1.0.2",
 		"@sveltejs/kit": "^3.7.0",
 		"@sveltejs/vite-devtools-svelte": "^0.11.0",
@@ -50,6 +49,7 @@
 	"type": "module",
 	"dependencies": {
 		"@lucide/svelte": "^1.96.0",
+		"@sveltejs/adapter-vercel": "^7.0.5",
 		"bits-ui": "^2.24.3",
 		"class-variance-authority": "^0.7.0",
 		"clsx": "^2.1.1",
