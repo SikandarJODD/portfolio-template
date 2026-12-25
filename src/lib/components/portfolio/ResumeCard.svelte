@@ -5,16 +5,30 @@
 	import { ChevronRight } from '@lucide/svelte';
 	import { quartOut } from 'svelte/easing';
 	import { slide } from 'svelte/transition';
-	export let logoUrl: string = '';
-	export let company: string = '';
-	export let title: string = '';
-	export let subtitle: string = '';
-	export let href: string = '';
-	export let badges: string[] = [''];
-	export let description: string = '';
-	export let start: string = '';
-	export let end: string = '';
-	let isExpanded = false;
+	interface Props {
+		logoUrl?: string;
+		company?: string;
+		title?: string;
+		subtitle?: string;
+		href?: string;
+		badges?: string[];
+		description?: string;
+		start?: string;
+		end?: string;
+	}
+
+	let {
+		logoUrl = '',
+		company = '',
+		title = '',
+		subtitle = '',
+		href = '',
+		badges = [''],
+		description = '',
+		start = '',
+		end = ''
+	}: Props = $props();
+	let isExpanded = $state(false);
 
 	let handleClick = (e: MouseEvent) => {
 		if (description) {
@@ -24,7 +38,7 @@
 	};
 </script>
 
-<a href={href || '#'} on:click={handleClick}>
+<a href={href || '#'} onclick={handleClick}>
 	<div class="bg-card text-card-foreground flex rounded-lg">
 		<div class="flex-none">
 			<Avatar.Root class="bg-muted-background dark:bg-foreground m-auto size-12 border">

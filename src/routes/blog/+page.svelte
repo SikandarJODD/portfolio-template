@@ -2,7 +2,7 @@
 	import { formatDate } from '#lib/utils.ts';
 	import BlurFade from '#lib/components/magic/BlurFade.svelte';
 
-	export let data;
+	let { data } = $props();
 	let BLUR_FADE_DELAY = 0.04;
 </script>
 

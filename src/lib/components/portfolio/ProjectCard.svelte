@@ -2,17 +2,32 @@
 	import { marked } from 'marked';
 	import Badge from '../ui/badge/badge.svelte';
 
-	let _class = '';
-	export { _class as class };
-	export let title: string;
-	export let href: string = '';
-	export let description: string;
-	export let dates: string;
-	export let tags: readonly string[];
-	export let link: string = '';
-	export let image: string = '';
-	export let video: string = '';
-	export let links: { icon: any; type: string; href: string }[] = [];
+	
+	interface Props {
+		class?: string;
+		title: string;
+		href?: string;
+		description: string;
+		dates: string;
+		tags: readonly string[];
+		link?: string;
+		image?: string;
+		video?: string;
+		links?: { icon: any; type: string; href: string }[];
+	}
+
+	let {
+		class: _class = '',
+		title,
+		href = '',
+		description,
+		dates,
+		tags,
+		link = '',
+		image = '',
+		video = '',
+		links = []
+	}: Props = $props();
 </script>
 
 <!-- Card -->
@@ -68,7 +83,7 @@
 					<a href={link?.href} target="_blank">
 						<Badge class="flex items-center justify-center gap-1 px-2 py-1 text-[10px]">
 							<!-- {link.icon} -->
-							<svelte:component this={link.icon} class="mb-px size-3" strokeWidth={1.6} />
+							<link.icon class="mb-px size-3" strokeWidth={1.6} />
 							{link.type}
 						</Badge>
 					</a>
