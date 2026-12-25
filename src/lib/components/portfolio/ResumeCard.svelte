@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Avatar from '$lib/components/ui/avatar';
-	import { Badge } from '$lib/components/ui/badge';
-	import { cn } from '$lib/utils';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { cn } from '#lib/utils.ts';
 	import { ChevronRightIcon } from 'lucide-svelte';
 	import { quartOut } from 'svelte/easing';
 	import { slide } from 'svelte/transition';
@@ -10,7 +10,7 @@
 	export let title: string = '';
 	export let subtitle: string = '';
 	export let href: string = '';
-	export let badges: string[]=[''];
+	export let badges: string[] = [''];
 	export let description: string = '';
 	export let start: string = '';
 	export let end: string = '';
@@ -25,9 +25,9 @@
 </script>
 
 <a href={href || '#'} on:click={handleClick}>
-	<div class="flex rounded-lg bg-card text-card-foreground">
+	<div class="bg-card text-card-foreground flex rounded-lg">
 		<div class="flex-none">
-			<Avatar.Root class="bg-muted-background m-auto size-12 border dark:bg-foreground">
+			<Avatar.Root class="bg-muted-background dark:bg-foreground m-auto size-12 border">
 				<Avatar.Image src={logoUrl} alt={company} class="object-contain" />
 				<Avatar.Fallback>{company[0]}</Avatar.Fallback>
 			</Avatar.Root>
@@ -36,7 +36,7 @@
 			<div class="flex flex-col">
 				<div class="flex items-center justify-between gap-x-2 text-base">
 					<h3
-						class="inline-flex items-center justify-center text-xs font-semibold leading-none sm:text-sm"
+						class="inline-flex items-center justify-center text-xs leading-none font-semibold sm:text-sm"
 					>
 						{company}
 						{#if badges?.length > 0 && badges[0] !== ''}
@@ -55,7 +55,7 @@
 							)}
 						/>
 					</h3>
-					<div class="text-right text-xs tabular-nums text-muted-foreground sm:text-sm">
+					<div class="text-muted-foreground text-right text-xs tabular-nums sm:text-sm">
 						{start} - {end || 'Present'}
 					</div>
 				</div>

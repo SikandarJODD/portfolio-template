@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Motion, AnimatePresence } from 'svelte-motion';
 	import { inview } from 'svelte-inview';
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 	export let duration = 0.4;
 	export let delay = 0;
 	export let yOffset = 8;

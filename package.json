@@ -48,5 +48,9 @@
 		"svelte-motion": "^0.12.2",
 		"tailwind-merge": "^3.7.3",
 		"tailwind-variants": "^4.2.0"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }

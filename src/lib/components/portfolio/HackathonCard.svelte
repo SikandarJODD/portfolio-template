@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Badge from '$lib/components/ui/badge/badge.svelte';
-	import * as Avatar from '$lib/components/ui/avatar';
+	import Badge from '#lib/components/ui/badge/badge.svelte';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
 	import { marked } from 'marked';
 	export let title: string;
 	export let description: string;
@@ -15,7 +15,7 @@
 </script>
 
 <li class="relative ml-10 py-4">
-	<div class="absolute -left-16 top-2 flex items-center justify-center rounded-full bg-white">
+	<div class="absolute top-2 -left-16 flex items-center justify-center rounded-full bg-white">
 		<Avatar.Root class="m-auto size-12 border">
 			<Avatar.Image src={image} alt={title} class="object-contain" />
 			<Avatar.Fallback>{title[0]}</Avatar.Fallback>
@@ -23,14 +23,14 @@
 	</div>
 	<div class="flex flex-1 flex-col justify-start gap-1">
 		{#if dates}
-			<time class="text-xs text-muted-foreground">{dates}</time>
+			<time class="text-muted-foreground text-xs">{dates}</time>
 		{/if}
-		<h2 class="font-semibold leading-none">{title}</h2>
+		<h2 class="leading-none font-semibold">{title}</h2>
 		{#if location}
-			<p class="text-sm text-muted-foreground">{location}</p>
+			<p class="text-muted-foreground text-sm">{location}</p>
 		{/if}
 		{#if description}
-			<span class="prose dark:prose-invert text-sm text-muted-foreground">
+			<span class="prose dark:prose-invert text-muted-foreground text-sm">
 				{@html marked(description)}
 			</span>
 		{/if}

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Badge from '$lib/components/ui/badge/badge.svelte';
-	import Button from '$lib/components/ui/button/button.svelte';
-	import Separator from '$lib/components/ui/separator/separator.svelte';
-	import { formatDate } from '$lib/utils';
+	import Badge from '#lib/components/ui/badge/badge.svelte';
+	import Button from '#lib/components/ui/button/button.svelte';
+	import Separator from '#lib/components/ui/separator/separator.svelte';
+	import { formatDate } from '#lib/utils.ts';
 
 	export let data;
 </script>
@@ -18,7 +18,7 @@
 	<Button
 		href="/blog"
 		style="padding: 0 0px !important; background:transparent; border:none;"
-		class=" mb-2 h-6 border-none bg-transparent text-xs text-muted-foreground outline-none"
+		class=" text-muted-foreground mb-2 h-6 border-none bg-transparent text-xs outline-none"
 	>
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
@@ -30,19 +30,20 @@
 			stroke-width="1.2"
 			stroke-linecap="round"
 			stroke-linejoin="round"
-			class="lucide lucide-arrow-left mb-px mr-1"
-			><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg
+			class="lucide lucide-arrow-left mr-1 mb-px"
 		>
-		Back</Button
-	>
+			<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
+		</svg>
+		Back
+	</Button>
 </div>
 <article>
 	<!-- Title -->
 	<hgroup class="mb-1">
-		<h1 class="title max-w-[650px] text-2xl font-medium capitalize tracking-tighter">
+		<h1 class="title max-w-[650px] text-2xl font-medium tracking-tighter capitalize">
 			{data.meta.title}
 		</h1>
-		<div class="mb-3 mt-2 flex max-w-[650px] items-center justify-between text-sm">
+		<div class="mt-2 mb-3 flex max-w-[650px] items-center justify-between text-sm">
 			<p class="text-sm text-neutral-600 dark:text-neutral-400">
 				{formatDate(data.meta.date)}
 			</p>
