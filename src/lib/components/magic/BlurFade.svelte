@@ -1,45 +1,55 @@
 <script lang="ts">
-	import { Motion, AnimatePresence } from 'svelte-motion';
-	import { inview } from 'svelte-inview';
-	import { cn } from '$lib/utils';
-	export let duration = 0.4;
-	export let delay = 0;
-	export let yOffset = 8;
-	export let inViewMargin = '-20px';
-	export let blur = '2px';
-	export let id = crypto.randomUUID().slice(0, 6);
-	export let once = true;
-	let defaultVariants = {
+	import { AnimatePresence, motion, type MotionProps } from 'motion-sv';
+	import type { Snippet } from 'svelte';
+	import { cn } from '#lib/utils.ts';
+
+	interface Props {
+		duration?: number;
+		delay?: number;
+		yOffset?: number;
+		inViewMargin?: NonNullable<MotionProps['inViewOptions']>['margin'];
+		blur?: string;
+		id?: string;
+		once?: boolean;
+		class?: string;
+		children?: Snippet;
+	}
+
+	let {
+		duration = 0.4,
+		delay = 0,
+		yOffset = 8,
+		inViewMargin = '-20px',
+		blur = '2px',
+		id,
+		once = true,
+		class: className,
+		children
+	}: Props = $props();
+
+	const variants = $derived({
 		hidden: { opacity: 0, y: yOffset, filter: `blur(${blur})` },
-		visible: { opacity: 1, y: 0, filter: `blur(0px)` }
-	};
-	let isInView = 'hidden';
-	let _class = '';
-	export { _class as class };
+		visible: { opacity: 1, y: 0, filter: 'blur(0px)' }
+	});
 </script>
 
-<AnimatePresence let:item list={[{ key: id }]}>
-	<Motion
-		initial="hidden"
-		animate={isInView}
-		exit="hidden"
-		variants={defaultVariants}
-		transition={{
-			delay: 0.04 + delay,
-			duration,
-			ease: 'easeOut'
-		}}
-		let:motion
-	>
-		<div
-			use:inview={{ rootMargin: inViewMargin, unobserveOnEnter: once }}
-			use:motion
-			on:inview_change={({ detail }) => {
-				isInView = detail.inView ? 'visible' : 'hidden';
-			}}
-			class={cn(_class)}
+<AnimatePresence>
+	{#key id}
+		<motion.div
+			class={cn(className)}
+			initial="hidden"
+			animate="hidden"
+			whileInView="visible"
+			exit="hidden"
+			{variants}
+			inViewOptions={{ margin: inViewMargin, once }}
+			transition={{ delay: 0.04 + delay, duration, ease: 'easeOut' }}
 		>
-			<slot>Default</slot>
-		</div>
-	</Motion>
+			{#if children}
+				{@render children()}
+			{:else}
+				Default
+			{/if}
+		</motion.div>
+	{/key}
 </AnimatePresence>

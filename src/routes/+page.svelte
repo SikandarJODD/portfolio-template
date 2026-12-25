@@ -1,11 +1,11 @@
 <script>
-	import BlurFade from '$lib/components/magic/BlurFade.svelte';
-	import HackathonCard from '$lib/components/portfolio/HackathonCard.svelte';
-	import ProjectCard from '$lib/components/portfolio/ProjectCard.svelte';
-	import ResumeCard from '$lib/components/portfolio/ResumeCard.svelte';
-	import * as Avatar from '$lib/components/ui/avatar';
-	import Badge from '$lib/components/ui/badge/badge.svelte';
-	import { DATA } from '$lib/data/resume';
+	import BlurFade from '#lib/components/magic/BlurFade.svelte';
+	import HackathonCard from '#lib/components/portfolio/HackathonCard.svelte';
+	import ProjectCard from '#lib/components/portfolio/ProjectCard.svelte';
+	import ResumeCard from '#lib/components/portfolio/ResumeCard.svelte';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import Badge from '#lib/components/ui/badge/badge.svelte';
+	import { DATA } from '#lib/data/resume.ts';
 	import { marked } from 'marked';
 	let BLUR_FADE_DELAY = 0.04;
 </script>
@@ -41,12 +41,14 @@
 					<BlurFade
 						delay={BLUR_FADE_DELAY}
 						class="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-						yOffset={8}>Hi, I'm Bhide 👋</BlurFade
+						yOffset={8}
 					>
-					<BlurFade class="max-w-[600px] md:text-xl" delay={BLUR_FADE_DELAY}
-						>Software Engineer turned Entrepreneur. I love building things and helping people. Very
-						active on Twitter.</BlurFade
-					>
+						Hi, I'm Bhide 👋
+					</BlurFade>
+					<BlurFade class="max-w-[600px] md:text-xl" delay={BLUR_FADE_DELAY}>
+						Software Engineer turned Entrepreneur. I love building things and helping people. Very
+						active on Twitter.
+					</BlurFade>
 				</div>
 				<BlurFade delay={BLUR_FADE_DELAY}>
 					<Avatar.Root class="size-28 border">
@@ -63,7 +65,7 @@
 		</BlurFade>
 		<BlurFade delay={BLUR_FADE_DELAY * 1.4}>
 			<div
-				class="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert"
+				class="prose text-muted-foreground dark:prose-invert max-w-full font-sans text-sm text-pretty"
 			>
 				{@html marked(DATA.summary)}
 			</div>
@@ -120,7 +122,7 @@
 			<BlurFade delay={BLUR_FADE_DELAY}>
 				<div class="flex flex-col items-center justify-center space-y-4 text-center">
 					<div class="space-y-2">
-						<div class="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+						<div class="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
 							My Projects
 						</div>
 						<h2 class="text-3xl font-bold tracking-tighter sm:text-5xl">
@@ -158,7 +160,7 @@
 			<BlurFade delay={BLUR_FADE_DELAY}>
 				<div class="flex flex-col items-center justify-center space-y-4 text-center">
 					<div class="space-y-2">
-						<div class="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+						<div class="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
 							Hackathons
 						</div>
 						<h2 class="text-3xl font-bold tracking-tighter sm:text-5xl">I like building things</h2>
@@ -189,12 +191,12 @@
 		<div class="grid w-full items-center justify-center gap-4 px-4 py-12 text-center md:px-6">
 			<BlurFade delay={BLUR_FADE_DELAY * 2}>
 				<div class="space-y-3">
-					<div class="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+					<div class="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
 						Contact
 					</div>
 					<h2 class="text-3xl font-bold tracking-tight sm:text-5xl">Get in Touch</h2>
 					<p
-						class="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
+						class="text-muted-foreground mx-auto max-w-[600px] md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
 					>
 						Want to chat? Just shoot me a dm
 						<a href={DATA.contact.social.X.url} class="text-blue-500 hover:underline">

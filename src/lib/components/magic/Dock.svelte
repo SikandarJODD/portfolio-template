@@ -1,55 +1,60 @@
 <script lang="ts">
-    import { Motion } from "svelte-motion";
-    import { cva, type VariantProps } from "class-variance-authority";
-    import { cn } from "$lib/utils";
-  
-    interface DockProps extends VariantProps<typeof dockVariants> {
-      className?: string;
-      magnification?: number;
-      distance?: number;
-      direction?: "top" | "middle" | "bottom";
-    }
-  
-    let className: DockProps["className"] = undefined;
-    export { className as class };
-    export let magnification: DockProps["magnification"] = 60;
-    export let distance: DockProps["distance"] = 140;
-    export let direction: DockProps["direction"] = "middle";
-  
-    const dockVariants = cva(
-      "mx-auto w-max mt-8 h-[58px] p-2 flex gap-2 rounded-2xl border supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 backdrop-blur-md"
-    );
-  
-    let dockElement: HTMLDivElement;
-    let mouseX = Infinity;
-    function handleMouseMove(e: MouseEvent) {
-      mouseX = e.pageX;
-    }
-  
-    function handleMouseLeave() {
-      mouseX = Infinity;
-    }
-  
-    let dockClass = cn(dockVariants({ className }), {
-      "items-start": direction === "top",
-      "items-center": direction === "middle",
-      "items-end": direction === "bottom",
-    });
-  </script>
-  
-  <Motion let:motion>
-    <!-- svelte-ignore a11y-no-static-element-interactions -->
-    <div
-      use:motion
-      bind:this={dockElement}
-      on:mousemove={(e) => handleMouseMove(e)}
-      on:mouseleave={handleMouseLeave}
-      class={dockClass}
-    >
-      <slot {mouseX} {magnification} {distance}>
-        <!-- Your Content -->
-        Default
-      </slot>
-    </div>
-  </Motion>
-  
+	import type { Snippet } from 'svelte';
+	import { cn } from '#lib/utils.ts';
+
+	const alignment = {
+		top: 'items-start',
+		middle: 'items-center',
+		bottom: 'items-end'
+	};
+
+	interface DockItemProps {
+		mouseX: number;
+		magnification: number;
+		distance: number;
+	}
+
+	interface Props {
+		class?: string;
+		magnification?: number;
+		distance?: number;
+		direction?: keyof typeof alignment;
+		children?: Snippet<[DockItemProps]>;
+	}
+
+	let {
+		class: className,
+		magnification = 60,
+		distance = 140,
+		direction = 'middle',
+		children
+	}: Props = $props();
+
+	let mouseX = $state(Infinity);
+
+	function handlePointerMove(event: PointerEvent) {
+		if (event.pointerType !== 'touch') mouseX = event.clientX;
+	}
+
+	function resetPointer() {
+		mouseX = Infinity;
+	}
+</script>
+
+<!-- svelte-ignore a11y_no_static_element_interactions (Pointer events only affect magnification.) -->
+<div
+	class={cn(
+		'mx-auto mt-8 flex h-[58px] w-max gap-2 rounded-2xl border p-2 backdrop-blur-md supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10',
+		alignment[direction],
+		className
+	)}
+	onpointermove={handlePointerMove}
+	onpointerleave={resetPointer}
+	onpointercancel={resetPointer}
+>
+	{#if children}
+		{@render children({ mouseX, magnification, distance })}
+	{:else}
+		Default
+	{/if}
+</div>

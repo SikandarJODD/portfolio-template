@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { formatDate } from '$lib/utils';
-	import BlurFade from '$lib/components/magic/BlurFade.svelte';
+	import { formatDate } from '#lib/utils.ts';
+	import BlurFade from '#lib/components/magic/BlurFade.svelte';
 
-	export let data;
+	let { data } = $props();
 	let BLUR_FADE_DELAY = 0.04;
-	
 </script>
 
 <svelte:head>
@@ -23,7 +22,7 @@
 					<a class="mb-4 flex flex-col space-y-1" href="/blog/{post.slug}">
 						<div class="flex w-full flex-col">
 							<p class="tracking-tight">{post.title}</p>
-							<p class="h-6 text-xs text-muted-foreground">
+							<p class="text-muted-foreground h-6 text-xs">
 								{formatDate(post.date)}
 							</p>
 						</div>
