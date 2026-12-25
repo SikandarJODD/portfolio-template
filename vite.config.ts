@@ -2,37 +2,36 @@ import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { mdsvex, escapeSvelte } from 'mdsvex';
+import { mdsvex } from 'mdsvex';
 import { createHighlighter } from 'shiki';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
-const mdsvexOptions = {
-	extensions: ['.md'],
-	highlight: {
-		highlighter: async (code, lang = 'text') => {
-			const highlighter = await createHighlighter({
-				themes: ['vesper'],
-				langs: ['javascript', 'typescript', 'svelte', 'py', 'python']
-			});
-
-			await highlighter.loadLanguage('javascript', 'typescript', 'svelte', 'py', 'python');
-			await highlighter.loadTheme('vesper');
-
-			const html = escapeSvelte(highlighter.codeToHtml(code, { lang, theme: 'vesper' }));
-
-			return `{@html \`${html}\` }`;
-		}
-	}
-};
+const theme = 'vesper';
+const highlighter = await createHighlighter({
+	themes: [theme],
+	langs: ['javascript', 'typescript', 'svelte', 'python']
+});
+const loadedLanguages = new Set(highlighter.getLoadedLanguages());
 
 export default defineConfig({
 	plugins: [
 		svelteDevtools(),
 		tailwindcss(),
+		mdsvex({
+			extensions: ['.md'],
+			highlight: (code, { lang, inline }) => {
+				if (inline) return null;
+
+				return highlighter.codeToHtml(code, {
+					lang: loadedLanguages.has(lang) ? lang : 'text',
+					theme,
+					tabindex: false
+				});
+			}
+		}),
 		sveltekit({
-			extensions: ['.svelte', '.md'],
-			preprocess: [vitePreprocess(), mdsvex(mdsvexOptions)],
+			preprocess: vitePreprocess(),
 			adapter: adapter()
 		})
 	],

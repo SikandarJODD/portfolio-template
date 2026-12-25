@@ -1,30 +1,20 @@
-import { json } from '@sveltejs/kit';
 import type { Post } from '#lib/types.ts';
 
-async function getPosts() {
-	let posts: Post[] = [];
+const metadataByPath = import.meta.glob<Omit<Post, 'slug'> | undefined>('/src/content/*.md', {
+	eager: true,
+	query: '?metadata',
+	import: 'default'
+});
 
-	const paths = import.meta.glob('/src/content/*.md', { eager: true });
-	// console.log('paths', paths);
-	for (const path in paths) {
-		const file = paths[path];
-		const slug = path.split('/').at(-1)?.replace('.md', '');
+export function GET() {
+	const posts: Post[] = [];
 
-		if (file && typeof file === 'object' && 'metadata' in file && slug) {
-			const metadata = file.metadata as Omit<Post, 'slug'>;
-			const post = { ...metadata, slug } satisfies Post;
-			post.published && posts.push(post);
-		}
+	for (const [path, metadata] of Object.entries(metadataByPath)) {
+		const slug = path.split('/').at(-1)?.slice(0, -'.md'.length);
+		if (slug && metadata?.published) posts.push({ ...metadata, slug });
 	}
 
-	posts = posts.sort(
-		(first, second) => new Date(second.date).getTime() - new Date(first.date).getTime()
-	);
+	posts.sort((first, second) => new Date(second.date).getTime() - new Date(first.date).getTime());
 
-	return posts;
-}
-
-export async function GET() {
-	const posts = await getPosts();
-	return json(posts);
+	return Response.json(posts);
 }
