@@ -1,3 +1,5 @@
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
+import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex, escapeSvelte } from 'mdsvex';
@@ -26,10 +28,13 @@ const mdsvexOptions = {
 
 export default defineConfig({
 	plugins: [
+		svelteDevtools(),
+		tailwindcss(),
 		sveltekit({
 			extensions: ['.svelte', '.md'],
 			preprocess: [vitePreprocess(), mdsvex(mdsvexOptions)],
 			adapter: adapter()
 		})
-	]
+	],
+	devtools: { apply: 'serve', clientAuth: true }
 });

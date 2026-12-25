@@ -22,7 +22,7 @@
 		{#snippet children(dock)}
 			{#each DATA.navbar as item (item.href)}
 				<DockIcon {...dock}>
-					<Tooltip.Root openDelay={300}>
+					<Tooltip.Root delayDuration={300}>
 						<Tooltip.Trigger>
 							<Button href={item.href} variant="ghost" size="icon" class="size-12 rounded-full">
 								<item.icon class="size-[18px]" strokeWidth={1.5} />
@@ -37,7 +37,7 @@
 			<Separator orientation="vertical" class="h-full" />
 			{#each Object.entries(DATA.contact.social).filter(([, social]) => social.navbar) as [platform, social] (platform)}
 				<DockIcon {...dock}>
-					<Tooltip.Root openDelay={300}>
+					<Tooltip.Root delayDuration={300}>
 						<Tooltip.Trigger>
 							<Button href={social.url} variant="ghost" size="icon" class="size-12 rounded-full">
 								{#if social?.dark_icon && theme === 'dark'}
@@ -55,7 +55,7 @@
 			{/each}
 			<Separator orientation="vertical" class="h-full py-2" />
 			<DockIcon {...dock}>
-				<Tooltip.Root openDelay={300}>
+				<Tooltip.Root delayDuration={300}>
 					<Tooltip.Trigger>
 						<ModeToggle />
 					</Tooltip.Trigger>

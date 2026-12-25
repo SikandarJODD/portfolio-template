@@ -9,20 +9,13 @@
 		location: string;
 		image?: string;
 		links?: readonly {
-		icon?: any;
-		title: string;
-		href: string;
-	}[];
+			icon?: any;
+			title: string;
+			href: string;
+		}[];
 	}
 
-	let {
-		title,
-		description,
-		dates,
-		location,
-		image = '',
-		links = []
-	}: Props = $props();
+	let { title, description, dates, location, image = '', links = [] }: Props = $props();
 </script>
 
 <li class="relative ml-10 py-4">

@@ -37,7 +37,10 @@
 
 <motion.div
 	bind:ref={iconElement}
-	class={cn('flex aspect-square cursor-pointer items-center justify-center rounded-full', className)}
+	class={cn(
+		'flex aspect-square cursor-pointer items-center justify-center rounded-full',
+		className
+	)}
 	initial={false}
 	animate={{ width: targetWidth }}
 	transition={spring}

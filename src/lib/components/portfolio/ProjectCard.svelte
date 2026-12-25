@@ -2,7 +2,6 @@
 	import { marked } from 'marked';
 	import Badge from '../ui/badge/badge.svelte';
 
-	
 	interface Props {
 		class?: string;
 		title: string;
