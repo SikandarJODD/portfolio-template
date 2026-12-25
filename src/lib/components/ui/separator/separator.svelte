@@ -1,27 +1,21 @@
 <script lang="ts">
-	import { Separator as SeparatorPrimitive } from 'bits-ui';
-	import { cn } from '#lib/utils.js';
+	import { Separator as SeparatorPrimitive } from "bits-ui";
+	import { cn } from "#lib/utils.js";
 
-	type $$Props = SeparatorPrimitive.Props;
-
-	interface Props {
-		class?: $$Props['class'];
-		orientation?: $$Props['orientation'];
-		decorative?: $$Props['decorative'];
-		[key: string]: any
-	}
-
-	let { class: className = undefined, orientation = 'horizontal', decorative = undefined, ...rest }: Props = $props();
-	
+	let {
+		ref = $bindable(null),
+		class: className,
+		"data-slot": dataSlot = "separator",
+		...restProps
+	}: SeparatorPrimitive.RootProps = $props();
 </script>
 
 <SeparatorPrimitive.Root
+	bind:ref
+	data-slot={dataSlot}
 	class={cn(
-		'bg-border shrink-0',
-		orientation === 'horizontal' ? 'h-[1px] w-full' : 'h-full w-[1px]',
+		"shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch",
 		className
 	)}
-	{orientation}
-	{decorative}
-	{...rest}
+	{...restProps}
 />
