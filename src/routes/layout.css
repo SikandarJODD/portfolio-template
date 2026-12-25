@@ -2,9 +2,6 @@
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 @import '@fontsource-variable/inter';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer base {
 	:root {
