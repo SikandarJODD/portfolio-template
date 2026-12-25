@@ -2,7 +2,7 @@
 	import * as Avatar from '#lib/components/ui/avatar/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { cn } from '#lib/utils.ts';
-	import { ChevronRightIcon } from 'lucide-svelte';
+	import { ChevronRight } from '@lucide/svelte';
 	import { quartOut } from 'svelte/easing';
 	import { slide } from 'svelte/transition';
 	export let logoUrl: string = '';
@@ -48,7 +48,7 @@
 								{/each}
 							</span>
 						{/if}
-						<ChevronRightIcon
+						<ChevronRight
 							class={cn(
 								'size-4 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100',
 								isExpanded ? 'rotate-90' : 'rotate-0'

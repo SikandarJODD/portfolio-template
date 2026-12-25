@@ -1,4 +1,4 @@
-import { CodeIcon, Github, Globe, HomeIcon, NotebookIcon, Youtube } from 'lucide-svelte';
+import { Code, GitFork, Globe, House, Notebook, Play } from '@lucide/svelte';
 // Navbar Icons
 import GithubSvg from '#lib/imgs/github.svg';
 import GithubDarkSvg from '#lib/imgs/github-dark.svg';
@@ -53,9 +53,9 @@ export let DATA = {
 		'C++'
 	],
 	navbar: [
-		{ href: '/', icon: HomeIcon, label: 'Home' },
-		{ href: '/blog', icon: NotebookIcon, label: 'Blog' },
-		{ href: '#', icon: CodeIcon, label: 'Projects' }
+		{ href: '/', icon: House, label: 'Home' },
+		{ href: '/blog', icon: Notebook, label: 'Blog' },
+		{ href: '#', icon: Code, label: 'Projects' }
 	],
 	contact: {
 		email: 'hello@example.com',
@@ -97,7 +97,7 @@ export let DATA = {
 			// 	name: 'Youtube',
 			// 	url: 'https://github.com/SikandarJODD',
 			// 	// // icon: Icons.youtube,
-			// 	icon: Youtube,
+			// 	icon: Play,
 			// 	navbar: true
 			// },
 			email: {
@@ -273,7 +273,7 @@ export let DATA = {
 				{
 					type: 'Source',
 					href: 'https://github.com/magicuidesign/magicui',
-					icon: Github
+					icon: GitFork
 					// icon: <Icons.github className="size-3" />,
 				}
 			],
@@ -308,7 +308,7 @@ export let DATA = {
 				{
 					type: 'Source',
 					href: 'https://github.com/dillionverma/llm.report',
-					icon: Github
+					icon: GitFork
 					// icon: <Icons.github className="size-3" />,
 				}
 			],
@@ -386,7 +386,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Github',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/cryptotrends/cryptotrends'
 				}
@@ -410,19 +410,19 @@ export let DATA = {
 				},
 				{
 					title: 'ML',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/Wallet6/my6footprint-machine-learning'
 				},
 				{
 					title: 'iOS',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/Wallet6/CarbonWallet'
 				},
 				{
 					title: 'Server',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/Wallet6/wallet6-server'
 				}
@@ -438,7 +438,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Organization',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/ethdocnet'
 				}
@@ -455,13 +455,13 @@ export let DATA = {
 			links: [
 				{
 					title: 'Streamer Source',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/justinmichaud/htn2017'
 				},
 				{
 					title: 'Client Source',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/dillionverma/RTSPClient'
 				}
@@ -478,7 +478,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/ShareShip/ShareShip'
 				},
@@ -500,7 +500,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/nsagirlfriend/nsagirlfriend'
 				}
@@ -523,7 +523,7 @@ export let DATA = {
 				},
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/TinySamosas/'
 				}
@@ -549,7 +549,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/dillionverma/genecis'
 				}
@@ -566,7 +566,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Medium Article',
-					icon: Github,
+					icon: GitFork,
 					// icon: <Icons.globe className="h-4 w-4" />,
 					href: 'https://medium.com/make-school/the-winners-of-make-schools-student-app-competition-2017-a6b0e72f190a'
 				},
@@ -578,13 +578,13 @@ export let DATA = {
 				},
 				{
 					title: 'YouTube',
-					icon: Youtube,
+					icon: Play,
 					// icon: <Icons.youtube className="h-4 w-4" />,
 					href: 'https://www.youtube.com/watch?v=XwFdn5Rmx68'
 				},
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					href: 'https://github.com/dillionverma/pocketdoc-react-native'
 				}
 			]
@@ -613,13 +613,13 @@ export let DATA = {
 				},
 				{
 					title: 'YouTube',
-					icon: Youtube,
+					icon: Play,
 					// icon: <Icons.youtube className="h-4 w-4" />,
 					href: 'https://www.youtube.com/watch?v=XwFdn5Rmx68'
 				},
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/dillionverma/pocketdoc-react-native'
 				}
@@ -635,7 +635,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/dillionverma/earthwatch'
 				}
@@ -652,7 +652,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/dillionverma/threejs-planes'
 				}
@@ -670,13 +670,13 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source (Mobile)',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/mattBlackDesign/recipic-ionic'
 				},
 				{
 					title: 'Source (Server)',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/mattBlackDesign/recipic-rails'
 				}
@@ -692,13 +692,13 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source (Mobile)',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/dillionverma/human-huntr-react-native'
 				},
 				{
 					title: 'Source (API)',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/mattBlackDesign/human-huntr-rails'
 				}
@@ -714,7 +714,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/justinmichaud/TerribleHacks2016-Windows11'
 				}
@@ -730,7 +730,7 @@ export let DATA = {
 			links: [
 				{
 					title: 'Source',
-					icon: Github,
+					icon: GitFork,
 					//   // icon: <Icons.github className="h-4 w-4" />,
 					href: 'https://github.com/UWPortalSDK/crowmark'
 				}

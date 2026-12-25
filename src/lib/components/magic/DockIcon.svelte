@@ -1,39 +1,46 @@
 <script lang="ts">
+	import { motion } from 'motion-sv';
+	import type { Snippet } from 'svelte';
 	import { cn } from '#lib/utils.ts';
-	import { Motion, useMotionValue, useSpring, useTransform } from 'svelte-motion';
 
-	export let magnification = 60;
-	export let distance = 160;
-	export let mouseX = 0;
-	let mint = useMotionValue(mouseX);
-	$: mint.set(mouseX);
+	interface Props {
+		magnification?: number;
+		distance?: number;
+		mouseX?: number;
+		class?: string;
+		children?: Snippet;
+	}
 
-	let className: string | undefined = '';
-	export { className as class };
+	let {
+		magnification = 60,
+		distance = 160,
+		mouseX = Infinity,
+		class: className,
+		children
+	}: Props = $props();
 
-	let iconElement: HTMLDivElement;
+	const baseWidth = 38;
+	const spring = { type: 'spring', mass: 0.1, stiffness: 150, damping: 12 } as const;
+	let iconElement = $state<HTMLElement | SVGElement | null>(null);
 
-	let distanceCalc = useTransform(mint, (val: number) => {
-		const bounds = iconElement?.getBoundingClientRect() ?? { x: 0, width: 0 };
-		return val - bounds.x - bounds.width / 2;
+	const targetWidth = $derived.by(() => {
+		if (!iconElement || !Number.isFinite(mouseX) || distance <= 0) return baseWidth;
+
+		const { left, width: currentWidth } = iconElement.getBoundingClientRect();
+		const center = left + currentWidth / 2;
+		const offset = Math.abs(mouseX - center);
+		const proximity = Math.max(0, 1 - offset / distance);
+
+		return baseWidth + proximity * (magnification - baseWidth);
 	});
-
-	let widthSync = useTransform(distanceCalc, [-distance, 0, distance], [38, magnification, 38]);
-
-	let width = useSpring(widthSync, {
-		mass: 0.1,
-		stiffness: 150,
-		damping: 12
-	});
-
-	let iconClass = cn(
-		'flex aspect-square cursor-pointer items-center justify-center rounded-full',
-		className
-	);
 </script>
 
-<Motion style={{ width: width }} let:motion>
-	<div use:motion bind:this={iconElement} class={iconClass}>
-		<slot></slot>
-	</div>
-</Motion>
+<motion.div
+	bind:ref={iconElement}
+	class={cn('flex aspect-square cursor-pointer items-center justify-center rounded-full', className)}
+	initial={false}
+	animate={{ width: targetWidth }}
+	transition={spring}
+>
+	{@render children?.()}
+</motion.div>
