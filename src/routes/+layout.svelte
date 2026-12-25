@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Navbar from '#lib/components/portfolio/Navbar.svelte';
-	import '../app.css';
+	import './layout.css';
 	import { ModeWatcher, setMode } from 'mode-watcher';
 	interface Props {
 		children?: import('svelte').Snippet;
